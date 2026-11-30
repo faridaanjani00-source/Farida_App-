@@ -1,5 +1,5 @@
 -- =============================================================================
--- seed.sql — Data demo untuk akun: demo@anvora.id / Demo12345!
+-- seed.sql — Data demo untuk akun: demo@anvora.id / anvor44
 -- Jalankan SETELAH 0001_init.sql. Aman dijalankan berulang.
 -- =============================================================================
 
@@ -39,7 +39,7 @@ select
   'authenticated',
   'authenticated',
   'demo@anvora.id',
-  crypt('Demo12345!', gen_salt('bf')),
+  crypt('anvor44', gen_salt('bf')),
   now(),
   now(),
   '{"provider":"email","providers":["email"]}'::jsonb,
@@ -51,7 +51,7 @@ where not exists (select 1 from seed_user);
 -- Pastikan kata sandi demo selalu benar, termasuk jika user sudah ada.
 update auth.users
 set
-  encrypted_password = crypt('Demo12345!', gen_salt('bf')),
+  encrypted_password = crypt('anvor44', gen_salt('bf')),
   email_confirmed_at = coalesce(email_confirmed_at, now()),
   raw_app_meta_data = '{"provider":"email","providers":["email"]}'::jsonb,
   raw_user_meta_data = '{"full_name":"Demo Pengguna"}'::jsonb,

@@ -43,9 +43,7 @@ Buka http://localhost:3000. Sistem akan mengarahkan ke `/login`.
 
 | Email | Password |
 |-------|----------|
-| `demo@anvora.id` | `Demo12345!` |
-
-Email demo lama `demo@fintrack.id` juga masih diterima sebagai alias.
+| `demo@anvora.id` | `anvor44` |
 
 Tab **Buat Akun** membuat akun lokal baru dengan data terpisah. Setelah berhasil dibuat, aplikasi **tidak langsung masuk**: pengguna diminta masuk memakai email dan kata sandi yang didaftarkan. Karena berjalan dalam mode lokal, email verifikasi sungguhan belum dapat dikirim; notifikasi pembuatan akun tersimpan di menu **Notifikasi** setelah login.
 
@@ -141,7 +139,7 @@ src/
 | Masalah | Solusi |
 |---------|--------|
 | Redirect ke `/login` terus | Buka `/login`, masuk lagi dengan akun demo. Cookie aktif adalah `anvora_session`. |
-| Login demo gagal | Keluar dulu, lalu masuk dengan `demo@anvora.id` / `Demo12345!` (atau email demo lama `demo@fintrack.id`). Jika masih gagal, hapus `anvora.session.v1` dari Local Storage, muat ulang, lalu coba lagi. |
+| Login demo gagal | Keluar dulu, lalu masuk dengan `demo@anvora.id` / `anvor44`. Jika masih gagal, hapus `anvora.session.v1` dari Local Storage, muat ulang, lalu coba lagi. |
 | Tidak ada transaksi | Memang disengaja. Tambahkan lewat menu Pemasukan atau Pengeluaran. |
 | Grafik kosong | Grafik muncul setelah transaksi pertama ditambahkan. |
 | Aset `_next/static/*` 404 | Hentikan server lama, lalu jalankan ulang `npm run dev`. |

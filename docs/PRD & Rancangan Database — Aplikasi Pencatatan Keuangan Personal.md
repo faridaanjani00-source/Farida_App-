@@ -20,7 +20,7 @@ Stack:
 Demo login:
 
 - Email: `demo@anvora.id`
-- Password: `Demo12345!`
+- Password: `anvor44`
 
 ---
 

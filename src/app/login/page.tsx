@@ -152,8 +152,6 @@ export default function LoginPage() {
         {mode === 'login' && (
           <div className="login-hint">
             Akun demo: <strong>{DEMO_EMAIL}</strong> · kata sandi <strong>{DEMO_PASSWORD}</strong>
-            <br />
-            Email demo lama <strong>demo@fintrack.id</strong> juga masih diterima.
           </div>
         )}
       </div>

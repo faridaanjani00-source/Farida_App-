@@ -29,11 +29,10 @@ const DB_PREFIX = 'anvora.db.v1:'
 const LEGACY_KEYS = ['fintrack.db.v2', 'fintrack.db.v1']
 const SESSION_KEY = 'anvora.session.v1'
 const LEGACY_SESSION_KEYS = ['fintrack.session.v1']
-const LEGACY_DEMO_EMAIL = 'demo@fintrack.id'
 export const CHANGE_EVENT = 'anvora:changed'
 
 export const DEMO_EMAIL = 'demo@anvora.id'
-export const DEMO_PASSWORD = 'Demo12345!'
+export const DEMO_PASSWORD = 'anvor44'
 
 function accountKey(email: string) {
   return `${DB_PREFIX}${email.trim().toLowerCase()}`
@@ -133,7 +132,8 @@ function normalize(value: Partial<LocalDb> | null | undefined): LocalDb {
   const base = seedDb()
   if (!value) return base
   const account = value.account ?? base.account
-  if (account.email === 'demo@fintrack.id') account.email = DEMO_EMAIL
+  // Akun demo memakai kata sandi tetap, termasuk saat data lama dibaca dari snapshot.
+  if (account.email === DEMO_EMAIL) account.password = DEMO_PASSWORD
 
   return {
     account,
@@ -1107,10 +1107,8 @@ function setSessionCookie(email: string) {
 
 export function loginLocal(email: string, password: string): { ok: boolean; error?: string } {
   const cleanEmail = email.trim().toLowerCase()
-  // Email demo lama tetap diterima agar pengguna lama tidak terkunci.
-  const loginEmail = cleanEmail === LEGACY_DEMO_EMAIL ? DEMO_EMAIL : cleanEmail
   ensureDemoAccount()
-  const db = findStoredDb(loginEmail)
+  const db = findStoredDb(cleanEmail)
   if (!db || db.account.password !== password) {
     return { ok: false, error: 'Email atau kata sandi salah.' }
   }

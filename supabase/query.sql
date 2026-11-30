@@ -1,7 +1,7 @@
 ﻿-- =============================================================================
 -- query.sql — Setup lengkap Supabase: migration + seed demo
 -- Jalankan sekali di Supabase SQL Editor.
--- Akun demo: demo@anvora.id / Demo12345!
+-- Akun demo: demo@anvora.id / anvor44
 -- =============================================================================
 -- =============================================================================
 -- 0001_init.sql — Skema awal aplikasi pencatatan keuangan personal
@@ -380,7 +380,7 @@ grant select on public.wallet_balances, public.monthly_cashflow to authenticated
 grant usage, select on all sequences in schema public to authenticated;
 
 -- =============================================================================
--- seed.sql — Data demo untuk akun: demo@anvora.id / Demo12345!
+-- seed.sql — Data demo untuk akun: demo@anvora.id / anvor44
 -- Jalankan SETELAH 0001_init.sql. Aman dijalankan berulang.
 -- =============================================================================
 
@@ -420,7 +420,7 @@ select
   'authenticated',
   'authenticated',
   'demo@anvora.id',
-  crypt('Demo12345!', gen_salt('bf')),
+  crypt('anvor44', gen_salt('bf')),
   now(),
   now(),
   '{"provider":"email","providers":["email"]}'::jsonb,
@@ -432,7 +432,7 @@ where not exists (select 1 from seed_user);
 -- Pastikan kata sandi demo selalu benar, termasuk jika user sudah ada.
 update auth.users
 set
-  encrypted_password = crypt('Demo12345!', gen_salt('bf')),
+  encrypted_password = crypt('anvor44', gen_salt('bf')),
   email_confirmed_at = coalesce(email_confirmed_at, now()),
   raw_app_meta_data = '{"provider":"email","providers":["email"]}'::jsonb,
   raw_user_meta_data = '{"full_name":"Demo Pengguna"}'::jsonb,

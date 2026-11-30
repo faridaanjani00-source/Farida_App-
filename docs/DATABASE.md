@@ -210,7 +210,7 @@ categories(user_id) WHERE user_id IS NOT NULL
 
 File: `supabase/seed.sql`
 
-- 1 user demo: `demo@anvora.id` / `Demo12345!`
+- 1 user demo: `demo@anvora.id` / `anvor44`
 - 5 wallet dengan saldo awal berbeda-beda.
 - 6 bulan transaksi:
   - gaji bulanan `Rp 14.000.000,-`
