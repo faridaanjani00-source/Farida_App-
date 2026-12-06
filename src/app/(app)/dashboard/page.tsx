@@ -37,7 +37,6 @@ export default function DashboardPage() {
         <div className="card stat-card">
           <div className="stat-label">Total Saldo</div>
           <div className="stat-value">{formatRupiah(summary.totalBalance)}</div>
-          <div className="stat-hint">Seluruh sumber dana aktif</div>
         </div>
         <div className="card stat-card">
           <div className="stat-label">Pemasukan Bulan Ini</div>

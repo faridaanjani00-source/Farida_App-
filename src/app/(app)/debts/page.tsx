@@ -314,7 +314,6 @@ function DebtsContent({ data }: { data: FinanceData }) {
       <section className="card form-card" style={{ marginTop: 18 }}>
         <div className="section-title">
           <h2>{editingId ? 'Ubah data' : 'Tambah utang/piutang'}</h2>
-          <span className="stat-hint">Catat pihak, nominal, dan jatuh tempo</span>
         </div>
         <form onSubmit={handleSubmit}>
           <div className="form-grid">

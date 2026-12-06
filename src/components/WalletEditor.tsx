@@ -73,7 +73,6 @@ export default function WalletEditor({ wallets }: { wallets: Wallet[] }) {
     <section className="card">
       <div className="section-title">
         <h2>Daftar sumber dana</h2>
-        <span className="stat-hint">Saldo = saldo awal + pemasukan − pengeluaran</span>
       </div>
 
       {wallets.map((wallet) => {

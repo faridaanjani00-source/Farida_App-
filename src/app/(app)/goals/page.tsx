@@ -302,7 +302,6 @@ function GoalsContent({ data }: { data: FinanceData }) {
       <section className="card form-card" style={{ marginTop: 18 }}>
         <div className="section-title">
           <h2>{editingId ? 'Ubah target tabungan' : 'Buat target tabungan'}</h2>
-          <span className="stat-hint">Nominal, tanggal pencapaian, dan sumber dana opsional</span>
         </div>
         <form onSubmit={handleSubmitGoal}>
           <div className="form-grid">
